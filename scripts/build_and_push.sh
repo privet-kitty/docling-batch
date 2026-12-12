@@ -7,7 +7,6 @@
 set -euo pipefail
 
 STACK_NAME="${STACK_NAME:-docling-batch}"
-AWS_REGION="${AWS_REGION:-$(aws configure get region)}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOCKER_DIR="$SCRIPT_DIR/../docker"
@@ -21,11 +20,6 @@ if [[ -z "$REPO_URI" || "$REPO_URI" == "None" ]]; then
   echo "error: could not resolve RepositoryUri from stack '$STACK_NAME' - did you run deploy.sh?" >&2
   exit 1
 fi
-
-REGISTRY="${REPO_URI%%/*}"
-
-echo "==> logging in to $REGISTRY"
-aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 
 echo "==> building $REPO_URI:latest"
 docker build -t "$REPO_URI:latest" -f "$DOCKER_DIR/Dockerfile" "$DOCKER_DIR"
