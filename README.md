@@ -65,8 +65,8 @@ scripts/submit_job.py my.pdf --output-dir ./out \
   72 × this DPI.
 - `--page-chunk-size` — the PDF is converted this many pages at a time and
   the chunks are merged into one document. Peak memory grows
-  with chunk size, not document length, when enrichment or referenced images
-  are on. A paragraph split across a chunk boundary is not rejoined.
+  with chunk size, not document length, when enrichment or image export
+  (`embedded` or `referenced`) is on. A paragraph split across a chunk boundary is not rejoined.
 - `--stack-name` — defaults to `docling-batch`; override to match `deploy.sh`
   if you deployed under a different name.
 - `--timeout` — seconds to poll before giving up. The Batch
