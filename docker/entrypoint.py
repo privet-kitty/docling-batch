@@ -162,9 +162,10 @@ def convert(local_pdf: Path, out_dir: Path, cfg: dict) -> Path:
     pipeline_options.accelerator_options = AcceleratorOptions(device=AcceleratorDevice.CUDA)
     pipeline_options.do_code_enrichment = cfg["enrich_code"]
     pipeline_options.do_formula_enrichment = cfg["enrich_formula"]
-    if cfg["image_export_mode"] == "referenced":
-        # Required or images silently degrade to placeholders even in
-        # referenced mode - a documented docling gotcha. Do not remove.
+    if cfg["image_export_mode"] != "placeholder":
+        # Required for both embedded and referenced mode, or every picture
+        # silently degrades to an "Image not available" comment - a
+        # documented docling gotcha. Do not remove.
         pipeline_options.generate_picture_images = True
         # docling's default of 1.0 renders images at only 72 DPI.
         pipeline_options.images_scale = cfg["images_scale"]
