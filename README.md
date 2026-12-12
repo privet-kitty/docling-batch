@@ -23,8 +23,10 @@ extracted images, if requested) to a local directory.
 
 ## Setup
 
-Prerequisites: AWS CLI configured, Docker installed, an AWS account
-with EC2/Batch/ECR/S3/IAM/CloudFormation permissions.
+Prerequisites: AWS CLI configured, Docker installed with
+[amazon-ecr-credential-helper](https://github.com/awslabs/amazon-ecr-credential-helper)
+set up for ECR, an AWS account with EC2/Batch/ECR/S3/IAM/CloudFormation
+permissions.
 
 > [!NOTE]
 > Request at least 4 vCPUs for "Running On-Demand G and VT instances" before your first job: Service Quotas console → EC2 → "Running On-Demand G and VT instances".
