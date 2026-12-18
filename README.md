@@ -98,6 +98,12 @@ scripts/teardown.sh   # empties the S3 bucket, then deletes the stack
 - **`DOCLING_ARTIFACTS_PATH`** must stay set (already set in the Dockerfile)
   for models to load from the baked-in cache instead of fetching remotely on
   every job run.
+- **`USE_HUB_KERNELS=0`** must stay set (already set in the Dockerfile) for
+  `--enrich-code`/`--enrich-formula` to work. With it unset, transformers
+  loads Triton kernels from the Hugging Face Hub, which need a C compiler the
+  image lacks: every formula comes out as `<!-- formula-not-decoded -->` and
+  the job still succeeds (look for `Error processing code/formula batch` in
+  the log).
 - **Cold start**: `MinvCpus: 0` means the first job after idle time pays for
   a fresh instance boot + image pull — expect several minutes end-to-end.
   Back-to-back jobs reuse the warm instance and are much faster.
