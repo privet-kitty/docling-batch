@@ -51,6 +51,16 @@ RUN docling-tools models download
 # everything at build time.
 ENV DOCLING_ARTIFACTS_PATH=/root/.cache/docling/models
 
+# Load-bearing: transformers swaps model layers for Hugging Face Hub
+# "kernels" (fetched from the Hub at runtime) unless USE_HUB_KERNELS is off.
+# For CodeFormulaV2 that includes kernels-community/liger-kernels'
+# LigerRMSNorm, a Triton kernel; Triton builds a C launcher on first use and
+# this slim image has no C compiler, so every code/formula batch raises
+# "Failed to find C compiler". docling logs that error and keeps going, and
+# the job succeeds with every formula left as <!-- formula-not-decoded -->.
+# With this off, every layer runs its plain PyTorch forward.
+ENV USE_HUB_KERNELS=0
+
 COPY entrypoint.py /usr/local/bin/entrypoint.py
 
 ENTRYPOINT ["python3", "/usr/local/bin/entrypoint.py"]
